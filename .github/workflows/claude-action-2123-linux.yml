@@ -1,0 +1,19 @@
+name: Claude Action 2123 Linux suite
+on:
+  push:
+    branches: ['tmp/ci-claude-action-2123-linux']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install dependencies
+        run: bun install
+      - name: Run repository suite
+        run: bun test
